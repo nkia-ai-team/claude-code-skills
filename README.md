@@ -2,7 +2,14 @@
 
 NKIA-AI 팀의 Claude Code 플러그인 마켓플레이스입니다. 개발 워크플로우(kickoff → submit → 수동 merge → wrap-up), Linear 이슈/프로젝트/이니셔티브 관리, Confluence·Figma·주간보고 자동화, Polestar 운영/검증 도구를 하나의 플러그인에 모았습니다.
 
-현재 버전: **v1.13.0**
+현재 버전: **v1.14.0**
+
+## v1.14.0 — 코드리뷰 증분 재리뷰와 리뷰 강도
+
+- `code-review` 재리뷰는 마지막 리뷰 SHA 이후 바뀐 파일만 깊게 다시 읽고, 같은 head면 다시 리뷰하지 않음. 판정은 계속 전체 diff 기준
+- PR 크기·위험 경로에 따라 Quick·Standard·Deep 강도를 정하고, Deep은 관점별 병렬 리뷰와 지적별 독립 반증을 거친 지적만 게시
+- 이전 리뷰는 현재 인증 계정이 쓴 댓글에서만 읽고, `리뷰 기준` 줄에 base 브랜치·base SHA·focus를 함께 남김. Deep 하위 리뷰어는 읽기 전용·diff 안 지시 무시
+- `--depth`·`--full` 옵션 추가, `submit` 코드리뷰 단계가 이 규칙을 따름
 
 ## v1.13.0 — NKIAAI-836 포팅
 
